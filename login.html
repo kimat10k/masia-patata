@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masia Patata</title><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Masia"><meta name="theme-color" content="#2f5d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#87b8d8 linear-gradient(#9fcbe6,#cfe6c3 70%,#7da35a);font-family:'IBM Plex Mono',ui-monospace,monospace;color:#2b2118}
+.card{width:min(340px,90vw);background:#f4e6c4;border:4px solid #2b2118;box-shadow:6px 6px 0 #2b2118;padding:26px 22px;text-align:center}
+img{width:72px;height:72px;image-rendering:pixelated}
+h1{font-size:20px;margin:10px 0 4px}p{margin:0 0 18px;font-size:13px;opacity:.75}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:3px solid #2b2118;background:#fffaf0;margin-bottom:12px}
+button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:3px solid #2b2118;background:#e0a33a;cursor:pointer;box-shadow:3px 3px 0 #2b2118}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2b2118}
+#m{min-height:18px;margin-top:12px;font-size:13px;color:#a13a24}
+</style></head><body>
+<form class="card" id="f" autocomplete="on">
+<img src="/icon-192.png" alt=""><h1>Masia Patata</h1><p>Private. Enter the family password.</p>
+<input type="text" name="username" value="masia" autocomplete="username" hidden>
+<input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
+<button id="b">Open the gate</button><div id="m"></div>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('b'),m=document.getElementById('m');b.disabled=true;m.textContent='Checking…';
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})});
+  const j=await r.json().catch(()=>({}));if(r.ok){location.replace('/');return}m.textContent=j.error||'Could not log in';}catch(err){m.textContent='Network error'}b.disabled=false});
+</script></body></html>
