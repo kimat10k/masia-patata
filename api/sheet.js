@@ -1,6 +1,7 @@
-import { authed, readRange, writeRange, READS, writeAllowed, noStore } from './_lib.js';
+import { useRequest, authed, readRange, writeRange, READS, writeAllowed, noStore } from './_lib.js';
 export default async function handler(req, res) {
   noStore(res);
+  useRequest(req);
   try {
     if (!authed(req)) return res.status(401).json({ error: 'locked' });
     if (req.method === 'GET') {
